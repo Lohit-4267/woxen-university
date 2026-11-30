@@ -1249,7 +1249,7 @@ const waitlistForm = id => { const t = T(id); simpleForm({ type:'waitlist', kick
 const TRACK_ART = ['business-analytics', 'digital-marketing', 'applied-finance', 'hr-talent', 'ai-intelligence', 'data-science'];
 const card = (t, i = 0) => { const top = `<div class="t-top"><div class="t-ico">${icon(t.icon)}</div><span class="badge ${t.live ? 'live' : 'soon'}">${t.live ? 'Enrolling' : 'Coming soon'}</span></div>`;
   return `<article class="tcard rv${TRACK_ART.includes(t.id) ? ' has-art' : ''}" style="--d:${(i % 3) * 70}ms" data-fit="${t.fit.join(' ')}">
-  ${TRACK_ART.includes(t.id) ? `<div class="t-art"><img src="/assets/tracks/${t.id}-520.webp" srcset="/assets/tracks/${t.id}-520.webp 520w, /assets/tracks/${t.id}-960.webp 960w" sizes="(max-width:760px) 92vw, 400px" width="520" height="238" alt="" loading="lazy" decoding="async">${top}</div>` : top}
+  ${TRACK_ART.includes(t.id) ? `<div class="t-art"><img src="${t.id === 'business-analytics' ? '/assets/tracks/business-analytics-apple.svg' : `/assets/tracks/${t.id}-520.webp`}" srcset="${t.id === 'business-analytics' ? '/assets/tracks/business-analytics-apple.svg' : `/assets/tracks/${t.id}-520.webp 520w, /assets/tracks/${t.id}-960.webp 960w`}" sizes="(max-width:760px) 92vw, 400px" width="520" height="196" alt="Business analytics tools including Excel, SQL, Power BI and Tableau" loading="lazy" decoding="async">${top}</div>` : top}
   <h3>${t.name}</h3><p class="desc">${t.tagline}</p>
   <div class="roles"><b>Roles:</b> ${t.roles.slice(0, 3).join(' · ')}</div>
   <div class="tools">${t.tools.slice(0, 4).map(x => `<span>${x}</span>`).join('')}</div>
@@ -1418,7 +1418,7 @@ function renderDetail(id) {
   const rel = visible().filter(x => x !== t && x.cat === t.cat).sort((a, b) => b.live - a.live).slice(0, 3);
   $('#detail').innerHTML = `
   <section class="p-hero with-illo"><div class="aurora" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div><div class="wrap">
-    ${TRACK_ART.includes(t.id) ? `<figure class="p-banner"><img src="/assets/tracks/${t.id}-banner-1400.webp" srcset="/assets/tracks/${t.id}-banner-760.webp 760w, /assets/tracks/${t.id}-banner-1400.webp 1400w" sizes="(max-width:1000px) 92vw, 560px" width="1400" height="778" alt="" decoding="async" fetchpriority="high"></figure>` : `<div class="p-illo">${catArt(t.cat)}</div>`}
+    ${TRACK_ART.includes(t.id) ? `<figure class="p-banner"><img src="${t.id === 'business-analytics' ? '/assets/tracks/business-analytics-apple.svg' : `/assets/tracks/${t.id}-banner-1400.webp`}" srcset="${t.id === 'business-analytics' ? '/assets/tracks/business-analytics-apple.svg' : `/assets/tracks/${t.id}-banner-760.webp 760w, /assets/tracks/${t.id}-banner-1400.webp 1400w`}" sizes="(max-width:1000px) 92vw, 560px" width="520" height="196" alt="Business analytics tools including Excel, SQL, Power BI and Tableau" decoding="async" fetchpriority="high"></figure>` : `<div class="p-illo">${catArt(t.cat)}</div>`}
     <div class="crumbs"><a href="#/">Home</a><span>/</span><a href="#/programmes">Programmes</a><span>/</span><span>${D.CATS[t.cat]}</span></div>
     <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="badge ${t.live ? 'live' : 'soon'}">${t.live ? 'Enrolling now' : 'Coming soon · waitlist open'}</span>${t.fit.length ? `<span class="badge">For ${t.fit.map(x => x.toUpperCase()).join(' & ')}</span>` : ''}</div>
     <h1>${t.name.replace(/ & /, ' <i>&</i> ')}</h1><p class="lede">${t.tagline} ${t.desc}</p>
